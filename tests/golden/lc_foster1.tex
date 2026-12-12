@@ -1,0 +1,16 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{amsmath}
+\usepackage{circuitikz}
+\begin{document}
+% (s^2+1)(s^2+9)/(s(s^2+4)) [foster1]
+\begin{circuitikz}[american, scale=1, transform shape]
+  \draw (0,0) to[short, o-] (0.6,0);
+  \draw (0.6,0) to[L, l={$L_{1}=1\,\mathrm{H}$}] (2.8,0);
+  \draw (2.8,0) to[C, l={$C_{1}=0.4444\,\mathrm{F}$}] (5,0);
+  \draw (5,0) -- (5.4,0) -- (5.4,1.2) to[L, l={$L_{2}=0.9375\,\mathrm{H}$}] (8,1.2) -- (8,0) -- (8.4,0);
+  \draw (5.4,0) -- (5.4,-1.2) to[C, l={$C_{2}=0.2667\,\mathrm{F}$}] (8,-1.2) -- (8,0);
+  \node[circ] at (5.4,0){}; \node[circ] at (8,0){};
+  \draw (8.4,0) to[short, -o] (9,0);
+  \draw[<->] (0,-2.2) -- node[fill=white]{$Z(s)$} (9,-2.2);
+\end{circuitikz}
+\end{document}

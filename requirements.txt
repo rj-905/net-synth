@@ -1,0 +1,4 @@
+sympy==1.14.0
+Pillow>=8.0.0
+pytesseract>=0.3.10
+pytest>=8.0.0

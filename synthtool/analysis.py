@@ -105,7 +105,7 @@ def pr_check(F: sp.Expr) -> List[str]:
                 bad.append(f"{name} has {rhp_count} root(s) in the open right half plane")
             else:
                 # Numerical confirmation
-                for r in P.nroots(n=30, maxsteps=300):
+                for r in P.nroots(n=30, maxsteps=600):
                     if complex(r).real > EPS:
                         bad.append(f"{name} has a root in the right half plane ({complex(r):.4g})")
                         break
@@ -125,7 +125,7 @@ def pr_check(F: sp.Expr) -> List[str]:
                     bad.append("complex residue at the origin")
 
         # Check other jw-axis poles
-        for p in D.nroots(n=30, maxsteps=300):
+        for p in D.nroots(n=30, maxsteps=600):
             p_comp = complex(p)
             if abs(p_comp.real) < EPS and abs(p_comp.imag) > EPS:
                 d = complex(Dp.eval(p_comp))
@@ -205,7 +205,7 @@ def decompose(F: sp.Expr) -> Dict[str, Any]:
         if sp.gcd(D2, D2.diff(s)).degree() > 0:
             raise Unrealizable("repeated pole in denominator")
 
-        for p in D2.nroots(n=30, maxsteps=300):
+        for p in D2.nroots(n=30, maxsteps=600):
             p_comp = complex(p)
             res_comp = complex(R.eval(p_comp)) / complex(Dp.eval(p_comp))
             if abs(p_comp.real) < EPS and p_comp.imag > 0:

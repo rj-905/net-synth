@@ -30,8 +30,30 @@ ALL_FORMS: Dict[str, str] = {
 }
 
 
+def verify_symbolic_ladder(Z: sp.Expr, ladder: Ladder) -> bool:
+    """Exact symbolic verification for Ladder realizations using val_exact."""
+    if not ladder.arms or any(arm.val_exact is None for arm in ladder.arms):
+        return False
+    F = None
+    for arm in reversed(ladder.arms):
+        v = arm.val_exact
+        if arm.comp == 'L':
+            z_el = s * v
+        elif arm.comp == 'C':
+            z_el = 1 / (s * v)
+        else:
+            z_el = v
+        t = z_el if arm.kind == 'Z' else 1 / z_el
+        F = t if F is None else t + 1 / F
+    z_built = F if ladder.arms[0].kind == 'Z' else 1 / F
+    return sp.simplify(sp.cancel(z_built - Z)) == 0
+
+
 def verify(Z: sp.Expr, realization: Realization, tol: float = 1e-7) -> bool:
     """Verify that a synthesized realization matches Z(s) at complex test points.
+    
+    Uses exact symbolic verification for Ladder networks when exact rational
+    values are available, and falls back to numerical complex-plane checks.
     
     Parameters
     ----------
@@ -47,6 +69,11 @@ def verify(Z: sp.Expr, realization: Realization, tol: float = 1e-7) -> bool:
     bool
         True if all test evaluations match within tolerance.
     """
+    if isinstance(realization, Ladder) and all(a.val_exact is not None for a in realization.arms):
+        if verify_symbolic_ladder(Z, realization):
+            return True
+        return False
+
     f = sp.lambdify(s, Z, 'cmath')
     for sv in TEST_PTS:
         try:

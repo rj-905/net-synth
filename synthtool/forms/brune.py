@@ -84,7 +84,7 @@ def brune_synthesize(Z: sp.Expr) -> BruneNetlist:
     current_Z = sp.cancel(Z)
     sections: List[BruneSection] = []
 
-    for _ in range(50):
+    for _ in range(100):
         # Check if already a constant resistor
         if not current_Z.has(s):
             r_val = float(current_Z)

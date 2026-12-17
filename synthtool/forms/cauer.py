@@ -34,7 +34,7 @@ def _cauer_expansion(Z: sp.Expr, mode: str, start: str) -> Ladder:
     inverted = False
     flip = lambda k: 'Y' if k == 'Z' else 'Z'
 
-    for _ in range(200):
+    for _ in range(400):
         if F == 0:
             return Ladder(arms)
         N, D = polys(F)
